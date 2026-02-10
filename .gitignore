@@ -1,0 +1,28 @@
+# Environment files with secrets
+.env
+
+# Configuration directories (contain API keys and databases)
+config/
+
+# Data directories
+data/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
