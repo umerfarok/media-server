@@ -32,7 +32,7 @@ services:
       - TZ=${TZ}
     volumes:
       - ./config/radarr:/config
-      - /data:/data
+      - ./data:/data
     ports:
       - "7878:7878"
     restart: unless-stopped
@@ -59,7 +59,7 @@ services:
       - TZ=${TZ}
     volumes:
       - ./config/sonarr:/config
-      - /data:/data
+      - ./data:/data
     ports:
       - "8989:8989"
     restart: unless-stopped
@@ -86,7 +86,7 @@ services:
       - TZ=${TZ}
     volumes:
       - ./config/nzbget:/config
-      - /data/downloads:/downloads
+      - ./data/downloads:/downloads
     ports:
       - "6789:6789"
     restart: unless-stopped
@@ -131,12 +131,14 @@ services:
       - PLEX_CLAIM=${PLEX_CLAIM}
     volumes:
       - ./config/plex:/config
-      - /data/media:/data/media
+      - ./data/media:/data/media
     ports:
+      # Essential port - required for Plex web interface
       - "32400:32400/tcp"
+      # Optional ports below - comment out if port conflicts occur (e.g., port 5353 on Windows)
       - "1900:1900/udp"
       - "3005:3005/tcp"
-      - "5353:5353/udp"
+      # - "5353:5353/udp"    # Often conflicts with Bonjour/mDNS on Windows - comment out if needed
       - "8324:8324/tcp"
       - "32410:32410/udp"
       - "32412:32412/udp"
